@@ -1,0 +1,13 @@
+*.7z
+*.iso
+*.vdi
+*.vmdk
+*.vbox
+*.vbox-prev
+*.sav
+*.partial
+*.log
+.env
+/Downloads/
+/Machines/
+/TestResults/
