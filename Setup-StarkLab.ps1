@@ -97,6 +97,11 @@ if (-not $Apply -or -not $PSCmdlet.ShouldProcess($VmName, 'Prepare dependencies,
     return
 }
 
+if ((Read-Host 'Type SETUP to approve creating the new offline VM') -cne 'SETUP') {
+    Write-Information 'Setup cancelled.' -InformationAction Continue
+    return
+}
+
 if (Test-Path -LiteralPath $vmRoot) {
     throw "VM destination already exists. Review it in VirtualBox before starting another setup: $vmRoot"
 }
@@ -107,10 +112,6 @@ if ($drive.AvailableFreeSpace -lt 30GB) {
 
 if ((-not $vbox -or -not $sevenZip) -and -not $InstallMissingDependencies) {
     throw 'VirtualBox and 7-Zip must already be installed unless InstallMissingDependencies is explicitly supplied.'
-}
-if ((Read-Host 'Type SETUP to approve creating the new offline VM') -cne 'SETUP') {
-    Write-Information 'Setup cancelled.' -InformationAction Continue
-    return
 }
 
 if (-not $vbox) {
